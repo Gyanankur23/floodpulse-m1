@@ -138,7 +138,7 @@ Devin (Cascade AI coding assistant) was used to scaffold code, generate syntheti
 
 ## 6. GitHub Repository
 
-Repository URL: [To be filled after git push]
+Repository URL: https://github.com/Gyanankur23/floodpulse-m1
 
 The repository contains all code, data, models, artifacts, and documentation for Milestone 1. The commit history follows logical grouping:
 - `feat: dataset generator` - Dataset generation scripts and CSV files
