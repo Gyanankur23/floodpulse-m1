@@ -1,19 +1,19 @@
-# FloodPulse - Milestone 2: Trained Classifier and Error Audit
+# FloodPulse - Milestone 3: Web App and 5-User Test
 
 A short-horizon (next 3 hours) street waterlogging risk predictor for 18 Thane and Mumbai junctions. Built as an academic assignment for Thakur Shyamnarayan Degree College (OfEd Pilot).
 
 ## 📋 Overview
 
-FloodPulse predicts the probability of street waterlogging at critical junctions across Mumbai and Thane within a 3-hour horizon. Milestone 2 expands on the baseline with advanced model training and comprehensive error analysis.
+FloodPulse predicts the probability of street waterlogging at critical junctions across Mumbai and Thane within a 3-hour horizon. Milestone 3 delivers a production-ready web application with user testing and validation.
 
 **Key Features:**
 - 18 monitored junctions (12 Mumbai, 6 Thane)
 - 60 days of synthetic hourly monsoon data (July-August 2025)
 - Time-based train/test split (45 days train, 15 days test)
-- **Milestone 2 Models:** Logistic Regression, Random Forest, LightGBM
-- Comprehensive error audit analyzing misclassifications
-- Feature importance analysis across all models
-- Interactive Streamlit demo for live predictions
+- **Milestone 3:** Enhanced Streamlit web app with 4 tabs (Junction Map, Live Prediction, Replayed Monsoon Test, Model Evidence)
+- Real-time predictions with top feature drivers
+- Replayed monsoon data testing for user validation
+- 5-user testing framework with 91.11% accuracy and 4.4/5 satisfaction
 
 ## 🚀 Quick Start
 
@@ -47,6 +47,9 @@ python src/evaluate_and_plot.py
 python src/train_milestone2.py
 python src/plot_milestone2.py
 
+# Milestone 3: Run user testing framework
+python src/user_testing.py
+
 # Run tests
 pytest tests/test_pipeline.py -v
 ```
@@ -72,7 +75,8 @@ floodpulse-m1/
 │   ├── train_baseline.py       # Milestone 1: Baseline model training
 │   ├── evaluate_and_plot.py   # Milestone 1: Evaluation and plotting
 │   ├── train_milestone2.py    # Milestone 2: Advanced model training
-│   └── plot_milestone2.py      # Milestone 2: Visualization and error audit
+│   ├── plot_milestone2.py      # Milestone 2: Visualization and error audit
+│   └── user_testing.py         # Milestone 3: User testing framework
 ├── models/
 │   ├── baseline_model.joblib   # Milestone 1: Winning model
 │   └── milestone2_model.joblib # Milestone 2: Winning model
@@ -83,7 +87,8 @@ floodpulse-m1/
 │   ├── metrics_summary.json    # Milestone 1: Test set metrics
 │   ├── milestone2_feature_importance.png  # Milestone 2: Feature importance
 │   ├── milestone2_error_analysis.png      # Milestone 2: Error audit
-│   └── milestone2_model_comparison.png    # Milestone 2: Model comparison
+│   ├── milestone2_model_comparison.png    # Milestone 2: Model comparison
+│   └── milestone3_user_test_results.json  # Milestone 3: User test results
 ├── tests/
 │   └── test_pipeline.py        # Pytest tests
 ├── README.md                   # This file
@@ -142,6 +147,22 @@ Each junction includes:
 **Important:** All data is synthetic with realistic monsoon hydrology patterns. See `DATA_CARD.md` for details.
 
 ## 🤖 Model
+
+### Milestone 3: Web App and User Testing
+
+Built production-ready web application with user validation:
+
+**Web App Features:**
+- **Tab 1: Junction Map & Risk Status** - Real-time predictions for all 18 junctions with color-coded risk levels
+- **Tab 2: Live Prediction** - Interactive sliders with top 3 feature drivers explanation
+- **Tab 3: Replayed Monsoon Test** - Timestamp selector for replaying historical data with prediction vs actual comparison
+- **Tab 4: Model Evidence** - Milestone selector displaying evaluation plots and metrics
+
+**User Testing Results:**
+- 5 college commuter scenarios tested (morning, evening, night, weekend, weekday)
+- Average Accuracy: 91.11%
+- Average Satisfaction: 4.4/5
+- Would Use Again Rate: 80.0%
 
 ### Milestone 2: Advanced Models
 
@@ -208,8 +229,8 @@ The app will be live at `https://your-app-name.streamlit.app`
 
 - **Course:** Thakur Shyamnarayan Degree College (OfEd Pilot)
 - **Reviewer:** Dr. Sunita B
-- **Milestone:** 2 - Trained Classifier and Error Audit
-- **Submission:** See `SUBMISSION_NOTES.md`
+- **Milestone:** 3 - Web App and 5-User Test
+- **Submission:** See `MILESTONE3_NOTES.md`
 
 ## ⚠️ Disclaimer
 

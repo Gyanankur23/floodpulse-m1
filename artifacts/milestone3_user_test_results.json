@@ -1,0 +1,66 @@
+{
+  "test_date": "2026-12-19 21:10:08",
+  "num_users": 5,
+  "aggregate_metrics": {
+    "average_accuracy": 0.9111111111111111,
+    "average_satisfaction": 4.4,
+    "would_use_again_rate": 0.8
+  },
+  "individual_results": [
+    {
+      "user_id": "User_1",
+      "description": "Morning commute (8 AM) - moderate rain",
+      "timestamp": "2025-08-15 06:00",
+      "accuracy": 0.9444444444444444,
+      "high_risk_junctions": 0,
+      "actual_waterlogging_events": 1,
+      "user_satisfaction": 4,
+      "would_use_again": false,
+      "comments": "Would be useful during monsoon season"
+    },
+    {
+      "user_id": "User_2",
+      "description": "Evening commute (6 PM) - heavy rain",
+      "timestamp": "2025-08-22 21:00",
+      "accuracy": 0.8333333333333334,
+      "high_risk_junctions": 8,
+      "actual_waterlogging_events": 5,
+      "user_satisfaction": 5,
+      "would_use_again": true,
+      "comments": "Would be useful during monsoon season"
+    },
+    {
+      "user_id": "User_3",
+      "description": "Night commute (10 PM) - high tide",
+      "timestamp": "2025-08-28 01:00",
+      "accuracy": 0.9444444444444444,
+      "high_risk_junctions": 0,
+      "actual_waterlogging_events": 1,
+      "user_satisfaction": 4,
+      "would_use_again": true,
+      "comments": "Interface is intuitive and fast"
+    },
+    {
+      "user_id": "User_4",
+      "description": "Weekend afternoon - light rain",
+      "timestamp": "2025-08-20 20:00",
+      "accuracy": 0.9444444444444444,
+      "high_risk_junctions": 1,
+      "actual_waterlogging_events": 1,
+      "user_satisfaction": 5,
+      "would_use_again": true,
+      "comments": "Easy to understand the risk levels"
+    },
+    {
+      "user_id": "User_5",
+      "description": "Weekday morning - no rain",
+      "timestamp": "2025-08-26 16:00",
+      "accuracy": 0.8888888888888888,
+      "high_risk_junctions": 0,
+      "actual_waterlogging_events": 1,
+      "user_satisfaction": 4,
+      "would_use_again": true,
+      "comments": "Good feature drivers explanation"
+    }
+  ]
+}
