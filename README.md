@@ -1,19 +1,21 @@
-# FloodPulse - Milestone 3: Web App and 5-User Test
+# FloodPulse - Milestone 4: Final Evaluation and Reproducible Release
 
 A short-horizon (next 3 hours) street waterlogging risk predictor for 18 Thane and Mumbai junctions. Built as an academic assignment for Thakur Shyamnarayan Degree College (OfEd Pilot).
 
 ## 📋 Overview
 
-FloodPulse predicts the probability of street waterlogging at critical junctions across Mumbai and Thane within a 3-hour horizon. Milestone 3 delivers a production-ready web application with user testing and validation.
+FloodPulse predicts the probability of street waterlogging at critical junctions across Mumbai and Thane within a 3-hour horizon. Milestone 4 delivers final evaluation, reproducible release, and comprehensive documentation.
 
 **Key Features:**
 - 18 monitored junctions (12 Mumbai, 6 Thane)
 - 60 days of synthetic hourly monsoon data (July-August 2025)
 - Time-based train/test split (45 days train, 15 days test)
-- **Milestone 3:** Enhanced Streamlit web app with 4 tabs (Junction Map, Live Prediction, Replayed Monsoon Test, Model Evidence)
+- **Milestone 4:** Model card, final evaluation report, reproducible release
+- Production-ready Streamlit web app with 4 tabs
 - Real-time predictions with top feature drivers
 - Replayed monsoon data testing for user validation
 - 5-user testing framework with 91.11% accuracy and 4.4/5 satisfaction
+- Complete documentation (README, DATA_CARD, MODEL_CARD, submission notes)
 
 ## 🚀 Quick Start
 
@@ -93,7 +95,11 @@ floodpulse-m1/
 │   └── test_pipeline.py        # Pytest tests
 ├── README.md                   # This file
 ├── DATA_CARD.md                # Data documentation
-├── SUBMISSION_NOTES.md         # Assignment submission notes
+├── MODEL_CARD.md               # Model documentation (Milestone 4)
+├── SUBMISSION_NOTES.md         # Milestone 1 submission notes
+├── MILESTONE2_NOTES.md         # Milestone 2 submission notes
+├── MILESTONE3_NOTES.md         # Milestone 3 submission notes
+├── MILESTONE4_NOTES.md         # Milestone 4 submission notes
 └── requirements.txt            # Python dependencies
 ```
 
@@ -147,6 +153,24 @@ Each junction includes:
 **Important:** All data is synthetic with realistic monsoon hydrology patterns. See `DATA_CARD.md` for details.
 
 ## 🤖 Model
+
+### Milestone 4: Final Evaluation and Reproducible Release
+
+Published comprehensive model documentation and reproducible release:
+
+**Model Card (`MODEL_CARD.md`):**
+- Model overview, intended use, and limitations
+- Missing-sensor constraints and ethical considerations
+- Held-out test set metrics and error analysis
+- Reproducibility instructions and version history
+
+**Final Evaluation Report (`MILESTONE4_NOTES.md`):**
+- Complete project summary across all 4 milestones
+- Model performance comparison and selection rationale
+- Web app features and deployment instructions
+- User testing results and feedback analysis
+- Lessons learned and future work roadmap
+- AI-use disclosure and ethical considerations
 
 ### Milestone 3: Web App and User Testing
 
@@ -229,8 +253,8 @@ The app will be live at `https://your-app-name.streamlit.app`
 
 - **Course:** Thakur Shyamnarayan Degree College (OfEd Pilot)
 - **Reviewer:** Dr. Sunita B
-- **Milestone:** 3 - Web App and 5-User Test
-- **Submission:** See `MILESTONE3_NOTES.md`
+- **Milestone:** 4 - Final Evaluation and Reproducible Release
+- **Submission:** See `MILESTONE4_NOTES.md`
 
 ## ⚠️ Disclaimer
 
