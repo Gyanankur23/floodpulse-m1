@@ -1,6 +1,6 @@
 """
-FloodPulse Milestone 1 - Interactive Streamlit Demo
-A lightweight demo app for testing 3-hour waterlogging risk predictions.
+FloodPulse Milestone 2 - Interactive Streamlit Demo
+A lightweight demo app for testing 3-hour waterlogging risk predictions with multiple models.
 """
 
 import streamlit as st
@@ -8,6 +8,7 @@ import pandas as pd
 import numpy as np
 import joblib
 from PIL import Image
+import os
 
 # Page configuration
 st.set_page_config(
@@ -61,8 +62,12 @@ def load_junctions():
 
 @st.cache_resource
 def load_model():
-    """Load trained model."""
-    return joblib.load("models/baseline_model.joblib")
+    """Load trained model (Milestone 2)."""
+    # Try to load Milestone 2 model first, fallback to Milestone 1
+    if os.path.exists("models/milestone2_model.joblib"):
+        return joblib.load("models/milestone2_model.joblib")
+    else:
+        return joblib.load("models/baseline_model.joblib")
 
 # Initialize data
 junctions_df = load_junctions()
@@ -224,54 +229,99 @@ with tab2:
 with tab3:
     st.header("Model Evaluation Evidence")
     st.markdown("""
-    This section displays the evaluation plots from the baseline model training on the test set 
+    This section displays the evaluation plots from model training on the test set 
     (last 15 days of the 60-day synthetic monsoon period).
     """)
     
-    col1, col2 = st.columns(2)
+    # Milestone selector
+    milestone = st.radio("Select Milestone", ["Milestone 2 (Advanced Models)", "Milestone 1 (Baseline)"])
     
-    with col1:
-        st.subheader("Data Preview")
-        try:
-            img = Image.open("artifacts/data_preview.png")
-            st.image(img, use_container_width=True)
-        except FileNotFoundError:
-            st.error("Data preview image not found. Run src/evaluate_and_plot.py first.")
-    
-    with col2:
-        st.subheader("Confusion Matrices")
-        try:
-            img = Image.open("artifacts/confusion_matrix.png")
-            st.image(img, use_container_width=True)
-        except FileNotFoundError:
-            st.error("Confusion matrix image not found. Run src/evaluate_and_plot.py first.")
-    
-    st.subheader("Precision-Recall & ROC Curves")
-    try:
-        img = Image.open("artifacts/pr_roc_curves.png")
-        st.image(img, use_container_width=True)
-    except FileNotFoundError:
-        st.error("PR/ROC curves image not found. Run src/evaluate_and_plot.py first.")
-    
-    # Metrics summary
-    st.subheader("Test Set Metrics Summary")
-    try:
-        import json
-        with open("artifacts/metrics_summary.json", "r") as f:
-            metrics = json.load(f)
+    if milestone == "Milestone 2 (Advanced Models)":
+        st.subheader("Milestone 2: Logistic Regression, Random Forest, LightGBM")
         
-        # Display metrics in a table
-        metrics_df = pd.DataFrame(metrics).T
-        metrics_df = metrics_df.round(4)
-        st.dataframe(metrics_df, use_container_width=True)
-    except FileNotFoundError:
-        st.error("Metrics summary not found. Run src/train_baseline.py first.")
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.subheader("Feature Importance")
+            try:
+                img = Image.open("artifacts/milestone2_feature_importance.png")
+                st.image(img, use_container_width=True)
+            except FileNotFoundError:
+                st.error("Feature importance plot not found. Run src/plot_milestone2.py first.")
+        
+        with col2:
+            st.subheader("Error Analysis")
+            try:
+                img = Image.open("artifacts/milestone2_error_analysis.png")
+                st.image(img, use_container_width=True)
+            except FileNotFoundError:
+                st.error("Error analysis plot not found. Run src/plot_milestone2.py first.")
+        
+        st.subheader("Model Comparison Metrics")
+        try:
+            img = Image.open("artifacts/milestone2_model_comparison.png")
+            st.image(img, use_container_width=True)
+        except FileNotFoundError:
+            st.error("Model comparison plot not found. Run src/plot_milestone2.py first.")
+        
+        # Metrics summary
+        st.subheader("Test Set Metrics Summary")
+        try:
+            import json
+            with open("models/milestone2_metrics.json", "r") as f:
+                metrics = json.load(f)
+            
+            metrics_df = pd.DataFrame(metrics).T
+            metrics_df = metrics_df.round(4)
+            st.dataframe(metrics_df, use_container_width=True)
+        except FileNotFoundError:
+            st.error("Metrics summary not found. Run src/train_milestone2.py first.")
+    else:
+        st.subheader("Milestone 1: Baseline Models")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.subheader("Data Preview")
+            try:
+                img = Image.open("artifacts/data_preview.png")
+                st.image(img, use_container_width=True)
+            except FileNotFoundError:
+                st.error("Data preview image not found. Run src/evaluate_and_plot.py first.")
+        
+        with col2:
+            st.subheader("Confusion Matrices")
+            try:
+                img = Image.open("artifacts/confusion_matrix.png")
+                st.image(img, use_container_width=True)
+            except FileNotFoundError:
+                st.error("Confusion matrix image not found. Run src/evaluate_and_plot.py first.")
+        
+        st.subheader("Precision-Recall & ROC Curves")
+        try:
+            img = Image.open("artifacts/pr_roc_curves.png")
+            st.image(img, use_container_width=True)
+        except FileNotFoundError:
+            st.error("PR/ROC curves image not found. Run src/evaluate_and_plot.py first.")
+        
+        # Metrics summary
+        st.subheader("Test Set Metrics Summary")
+        try:
+            import json
+            with open("artifacts/metrics_summary.json", "r") as f:
+                metrics = json.load(f)
+            
+            metrics_df = pd.DataFrame(metrics).T
+            metrics_df = metrics_df.round(4)
+            st.dataframe(metrics_df, use_container_width=True)
+        except FileNotFoundError:
+            st.error("Metrics summary not found. Run src/train_baseline.py first.")
 
 # Footer
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: #666; padding: 1rem;'>
-    <p><strong>FloodPulse Milestone 1</strong> - Academic Assignment for Thakur Shyamnarayan Degree College</p>
+    <p><strong>FloodPulse Milestone 2</strong> - Academic Assignment for Thakur Shyamnarayan Degree College</p>
     <p>⚠️ <strong>Disclaimer:</strong> This is a baseline model using synthetic monsoon data for demonstration purposes. 
     Not for real-world deployment without validation with real sensor data.</p>
     <p><strong>Data:</strong> All data is synthetic (is_synthetic_data=True) with realistic Mumbai monsoon hydrology patterns.</p>

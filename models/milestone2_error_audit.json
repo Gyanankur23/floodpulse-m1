@@ -1,0 +1,71 @@
+{
+  "logistic_regression": {
+    "confusion_matrix": {
+      "tn": 5211,
+      "fp": 730,
+      "fn": 476,
+      "tp": 477
+    },
+    "false_positive_rate": 0.12287493687931325,
+    "false_negative_rate": 0.4994753410283316,
+    "false_negatives": {
+      "count": 476,
+      "avg_rain_3h": 9.081176470588236,
+      "avg_tide_height": 2.817268907563025,
+      "high_tide_rate": 0.12815126050420167,
+      "avg_elevation": null
+    },
+    "false_positives": {
+      "count": 730,
+      "avg_rain_3h": 35.44024657534247,
+      "avg_tide_height": 2.6533287671232872,
+      "high_tide_rate": 0.05342465753424658
+    }
+  },
+  "random_forest": {
+    "confusion_matrix": {
+      "tn": 4698,
+      "fp": 1243,
+      "fn": 335,
+      "tp": 618
+    },
+    "false_positive_rate": 0.20922403635751557,
+    "false_negative_rate": 0.3515215110178384,
+    "false_negatives": {
+      "count": 335,
+      "avg_rain_3h": 7.513850746268656,
+      "avg_tide_height": 2.8404179104477616,
+      "high_tide_rate": 0.14925373134328357,
+      "avg_elevation": null
+    },
+    "false_positives": {
+      "count": 1243,
+      "avg_rain_3h": 26.06682220434433,
+      "avg_tide_height": 2.65255028157683,
+      "high_tide_rate": 0.05148833467417538
+    }
+  },
+  "lightgbm": {
+    "confusion_matrix": {
+      "tn": 4496,
+      "fp": 1445,
+      "fn": 289,
+      "tp": 664
+    },
+    "false_positive_rate": 0.2432250462885036,
+    "false_negative_rate": 0.30325288562434416,
+    "false_negatives": {
+      "count": 289,
+      "avg_rain_3h": 7.535709342560554,
+      "avg_tide_height": 2.7812110726643597,
+      "high_tide_rate": 0.10380622837370242,
+      "avg_elevation": null
+    },
+    "false_positives": {
+      "count": 1445,
+      "avg_rain_3h": 23.726179930795848,
+      "avg_tide_height": 2.679681660899654,
+      "high_tide_rate": 0.0754325259515571
+    }
+  }
+}

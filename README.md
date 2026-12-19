@@ -1,16 +1,18 @@
-# FloodPulse - Milestone 1: Dataset and Baseline Model
+# FloodPulse - Milestone 2: Trained Classifier and Error Audit
 
 A short-horizon (next 3 hours) street waterlogging risk predictor for 18 Thane and Mumbai junctions. Built as an academic assignment for Thakur Shyamnarayan Degree College (OfEd Pilot).
 
 ## 📋 Overview
 
-FloodPulse predicts the probability of street waterlogging at critical junctions across Mumbai and Thane within a 3-hour horizon. The baseline model uses rainfall accumulation, tide height, and junction characteristics to estimate risk.
+FloodPulse predicts the probability of street waterlogging at critical junctions across Mumbai and Thane within a 3-hour horizon. Milestone 2 expands on the baseline with advanced model training and comprehensive error analysis.
 
 **Key Features:**
 - 18 monitored junctions (12 Mumbai, 6 Thane)
 - 60 days of synthetic hourly monsoon data (July-August 2025)
 - Time-based train/test split (45 days train, 15 days test)
-- Three baseline models compared: Dummy, Logistic Regression, HistGradientBoosting
+- **Milestone 2 Models:** Logistic Regression, Random Forest, LightGBM
+- Comprehensive error audit analyzing misclassifications
+- Feature importance analysis across all models
 - Interactive Streamlit demo for live predictions
 
 ## 🚀 Quick Start
@@ -37,11 +39,13 @@ pip install -r requirements.txt
 # Generate datasets
 python src/generate_dataset.py
 
-# Train baseline models
+# Milestone 1: Train baseline models
 python src/train_baseline.py
-
-# Generate evaluation plots
 python src/evaluate_and_plot.py
+
+# Milestone 2: Train advanced models with error audit
+python src/train_milestone2.py
+python src/plot_milestone2.py
 
 # Run tests
 pytest tests/test_pipeline.py -v
@@ -65,15 +69,21 @@ floodpulse-m1/
 │   └── floodpulse_hourly_m1.csv # 60 days hourly data (25,920 rows)
 ├── src/
 │   ├── generate_dataset.py     # Dataset generation script
-│   ├── train_baseline.py       # Model training script
-│   └── evaluate_and_plot.py   # Evaluation and plotting script
+│   ├── train_baseline.py       # Milestone 1: Baseline model training
+│   ├── evaluate_and_plot.py   # Milestone 1: Evaluation and plotting
+│   ├── train_milestone2.py    # Milestone 2: Advanced model training
+│   └── plot_milestone2.py      # Milestone 2: Visualization and error audit
 ├── models/
-│   └── baseline_model.joblib   # Trained winning model
+│   ├── baseline_model.joblib   # Milestone 1: Winning model
+│   └── milestone2_model.joblib # Milestone 2: Winning model
 ├── artifacts/
-│   ├── data_preview.png        # Data preview table
-│   ├── confusion_matrix.png    # Confusion matrices
-│   ├── pr_roc_curves.png       # PR and ROC curves
-│   └── metrics_summary.json    # Test set metrics
+│   ├── data_preview.png        # Milestone 1: Data preview table
+│   ├── confusion_matrix.png    # Milestone 1: Confusion matrices
+│   ├── pr_roc_curves.png       # Milestone 1: PR and ROC curves
+│   ├── metrics_summary.json    # Milestone 1: Test set metrics
+│   ├── milestone2_feature_importance.png  # Milestone 2: Feature importance
+│   ├── milestone2_error_analysis.png      # Milestone 2: Error audit
+│   └── milestone2_model_comparison.png    # Milestone 2: Model comparison
 ├── tests/
 │   └── test_pipeline.py        # Pytest tests
 ├── README.md                   # This file
@@ -133,30 +143,38 @@ Each junction includes:
 
 ## 🤖 Model
 
-### Winning Model: Logistic Regression
+### Milestone 2: Advanced Models
 
-Selected based on highest F1-Score on test set.
+Trained three models with comprehensive error audit:
+
+**Models Trained:**
+1. **Logistic Regression** (with StandardScaler, class_weight="balanced")
+2. **Random Forest** (100 estimators, max_depth=10, class_weight="balanced")
+3. **LightGBM** (100 estimators, learning_rate=0.1, max_depth=6)
 
 **Features:**
-- 1-hour, 3-hour, and 6-hour rainfall accumulation
+- 1-hour, 3-hour, and 6-hour rainfall accumulation (lag features)
 - Tide height
 - Tide rising flag
 - High tide window flag
 
-**Test Set Metrics:**
-- Precision: 0.3952
-- Recall: 0.5005
-- F1-Score: 0.4417
-- ROC-AUC: 0.8180
-- PR-AUC: 0.3830
-
-### Model Comparison
+**Test Set Metrics (Milestone 2):**
 
 | Model | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |-------|-----------|--------|-----|---------|--------|
-| Dummy (Most Frequent) | 0.0000 | 0.0000 | 0.0000 | 0.5000 | 0.1382 |
 | Logistic Regression | 0.3952 | 0.5005 | 0.4417 | 0.8180 | 0.3830 |
-| HistGradientBoosting | 0.4727 | 0.0546 | 0.0978 | 0.8155 | 0.3746 |
+| Random Forest | 0.3321 | 0.6485 | 0.4392 | 0.8104 | 0.3724 |
+| LightGBM | 0.3148 | 0.6967 | 0.4337 | 0.8067 | 0.3612 |
+
+**Winning Model:** Logistic Regression (highest F1-Score: 0.4417)
+
+### Error Audit Key Findings
+
+- **Logistic Regression:** Balanced precision/recall, 476 false negatives (missed events)
+- **Random Forest:** Higher recall (64.85%) but more false positives (1243)
+- **LightGBM:** Highest recall (69.67%) but most false positives (1445)
+- **False Negative Analysis:** Missed events typically occur with moderate rainfall (7-9mm 3h) and lower high-tide conditions
+- **Feature Importance:** 3-hour rainfall is the most critical feature across all models
 
 ## 🧪 Testing
 
@@ -190,7 +208,7 @@ The app will be live at `https://your-app-name.streamlit.app`
 
 - **Course:** Thakur Shyamnarayan Degree College (OfEd Pilot)
 - **Reviewer:** Dr. Sunita B
-- **Milestone:** 1 - Dataset and Baseline Model
+- **Milestone:** 2 - Trained Classifier and Error Audit
 - **Submission:** See `SUBMISSION_NOTES.md`
 
 ## ⚠️ Disclaimer
