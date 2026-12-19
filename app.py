@@ -110,7 +110,7 @@ with tab1:
             else:
                 return 'background-color: #e8f5e9'
         
-        styled_table = junction_display.style.applymap(highlight_risk, subset=['simulated_risk'])
+        styled_table = junction_display.style.map(highlight_risk, subset=['simulated_risk'])
         st.dataframe(styled_table, use_container_width=True)
     
     with col2:
