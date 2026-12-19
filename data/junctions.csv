@@ -1,0 +1,19 @@
+junction_id,junction_name,city,ward_zone,latitude,longitude,elevation_m,drainage_bottleneck_score
+J001,Hindmata Junction (Dadar),Mumbai,G-South,19.0176,72.8446,4.2,5
+J002,Sion Circle,Mumbai,F-South,19.0389,72.87,4.5,4
+J003,King's Circle (Matunga),Mumbai,F-North,19.0286,72.8556,4.8,3
+J004,Milan Subway (Santacruz),Mumbai,H-West,19.0747,72.8325,3.8,5
+J005,Andheri Subway,Mumbai,K-West,19.1156,72.8364,4.0,5
+J006,Khar Subway,Mumbai,K-West,19.0786,72.8328,4.1,4
+J007,Kurla LBS Marg Junction,Mumbai,L-Ward,19.0667,72.8861,4.6,3
+J008,Sakhi Naka Junction,Mumbai,Andheri East,19.1189,72.8744,4.3,4
+J009,Chunabhatti Junction,Mumbai,F-North,19.0456,72.87,4.7,3
+J010,Chembur Naka,Mumbai,M-West,19.0583,72.8967,4.9,2
+J011,Dahisar Subway,Mumbai,R-North,19.2478,72.8656,5.2,3
+J012,Malad Subway,Mumbai,P-North,19.1861,72.8467,4.4,4
+J013,Vandana Cinema Junction,Thane,Thane West,19.1867,72.9756,5.5,3
+J014,Teen Hath Naka,Thane,Thane West,19.1917,72.97,5.8,4
+J015,Cadbury Junction,Thane,Thane West,19.1789,72.9689,5.3,2
+J016,Majiwada Junction,Thane,Thane West,19.2011,72.9783,5.0,4
+J017,Ghodbunder Kapurbawdi Junction,Thane,Thane West,19.2167,72.9667,5.6,3
+J018,Kalwa Naka,Thane,Kalwa,19.1333,73.05,5.4,3
